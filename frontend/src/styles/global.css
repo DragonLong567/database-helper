@@ -1,0 +1,16 @@
+/* 全局样式 - 确保 100vh 布局 */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#app {
+  height: 100%;
+}
+
+/* Element Plus 默认样式覆盖 */
+.el-container {
+  height: 100%;
+}
