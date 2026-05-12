@@ -61,6 +61,9 @@
                     <el-icon><Refresh /></el-icon>
                   </el-button>
                 </el-button-group>
+                <el-tag v-if="!canEditDelete && currentDbType !== 'redis'" type="warning" size="small">
+                  该表没有主键，无法编辑
+                </el-tag>
               </el-space>
 
               <el-table
@@ -117,7 +120,7 @@
           </el-tab-pane>
 
           <!-- 编辑对话框 -->
-          <el-dialog v-model="editDialogVisible" title="编辑数据" width="800px">
+          <el-dialog v-model="editDialogVisible" title="编辑数据" width="800px" class="edit-dialog">
             <el-form :model="editForm" label-width="140px">
               <el-form-item
                 v-for="col in tableInfo?.columns || []"
@@ -767,5 +770,11 @@ onMounted(async () => {
   max-width: 400px;
   white-space: pre-wrap;
   word-break: break-all;
+}
+
+/* 编辑对话框高度限制 */
+.el-overlay .el-dialog.edit-dialog .el-dialog__body {
+  max-height: 60vh;
+  overflow-y: auto;
 }
 </style>

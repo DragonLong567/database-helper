@@ -3,6 +3,7 @@ from typing import Optional
 from app.domain.connection.entity import DatabaseConnection, DatabaseType
 from app.infrastructure.database.base_adapter import DatabaseAdapter
 from app.infrastructure.database.postgresql_adapter import PostgreSQLAdapter
+from app.infrastructure.database.mysql_adapter import MySQLAdapter
 from app.infrastructure.database.redis_adapter import RedisAdapter
 
 
@@ -23,6 +24,14 @@ class ConnectionPool:
         params = connection.params
         if connection.db_type == DatabaseType.POSTGRESQL:
             return PostgreSQLAdapter(
+                host=params.host,
+                port=params.port,
+                username=params.username,
+                password=params.password,
+                database=params.database,
+            )
+        elif connection.db_type == DatabaseType.MYSQL:
+            return MySQLAdapter(
                 host=params.host,
                 port=params.port,
                 username=params.username,

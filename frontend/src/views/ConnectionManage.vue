@@ -15,7 +15,7 @@
         <el-table-column prop="name" label="名称" width="150" />
         <el-table-column prop="db_type" label="类型" width="120">
           <template #default="{ row }">
-            <el-tag :type="row.db_type === 'postgresql' ? 'success' : 'primary'">
+            <el-tag :type="row.db_type === 'postgresql' ? 'success' : row.db_type === 'mysql' ? 'warning' : 'primary'">
               {{ row.db_type }}
             </el-tag>
           </template>
@@ -60,6 +60,7 @@
         <el-form-item label="数据库类型">
           <el-select v-model="formData.db_type" style="width: 100%" @change="onDbTypeChange">
             <el-option label="PostgreSQL" value="postgresql" />
+            <el-option label="MySQL" value="mysql" />
             <el-option label="Redis" value="redis" />
           </el-select>
         </el-form-item>
@@ -133,6 +134,10 @@ const onDbTypeChange = () => {
     formData.value.port = 5432
     formData.value.database = ''
     formData.value.username = ''
+  } else if (formData.value.db_type === 'mysql') {
+    formData.value.port = 3306
+    formData.value.database = ''
+    formData.value.username = 'root'
   } else if (formData.value.db_type === 'redis') {
     formData.value.port = 6379
     formData.value.database = '0'
